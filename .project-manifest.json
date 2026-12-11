@@ -1,0 +1,507 @@
+{
+  "name": "solo-0202-risk-abacus",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "path": "riskabacus/__init__.py",
+      "responsibility": "Exact law and threshold analysis for independent heterogeneous risks.",
+      "entries": [
+        "Event",
+        "compile",
+        "measure",
+        "minimum",
+        "revise"
+      ]
+    },
+    {
+      "id": "aggregate",
+      "path": "riskabacus/aggregate.py",
+      "responsibility": "Combine independent catalogs, guarding against double-identified events.",
+      "entries": [
+        "merge"
+      ]
+    },
+    {
+      "id": "allocation",
+      "path": "riskabacus/allocation.py",
+      "responsibility": "Choose and verify the least capacity at a given risk target.",
+      "entries": [
+        "minimum"
+      ]
+    },
+    {
+      "id": "attribution",
+      "path": "riskabacus/attribution.py",
+      "responsibility": "Compute an event's conditional occurrence probability on exceedance.",
+      "entries": [
+        "given_exceedance"
+      ]
+    },
+    {
+      "id": "audit",
+      "path": "riskabacus/audit.py",
+      "responsibility": "Validate count support, normalization, moments and optionally the full reference law.",
+      "entries": [
+        "verify"
+      ]
+    },
+    {
+      "id": "calibration",
+      "path": "riskabacus/calibration.py",
+      "responsibility": "Compare a vector of supplied count masses to a canonical nominal risk law.",
+      "entries": [
+        "max_cdf_error"
+      ]
+    },
+    {
+      "id": "catalog",
+      "path": "riskabacus/catalog.py",
+      "responsibility": "Normalize event order and reject duplicate identities.",
+      "entries": [
+        "ordered"
+      ]
+    },
+    {
+      "id": "compare",
+      "path": "riskabacus/compare.py",
+      "responsibility": "Quantify law changes and largest inclusive-CDF displacement.",
+      "entries": [
+        "delta"
+      ]
+    },
+    {
+      "id": "condition",
+      "path": "riskabacus/condition.py",
+      "responsibility": "Condition the count law on observed named events and shift successes.",
+      "entries": [
+        "observed"
+      ]
+    },
+    {
+      "id": "cumulative",
+      "path": "riskabacus/cumulative.py",
+      "responsibility": "Compute inclusive cumulative mass without a floating complement.",
+      "entries": [
+        "inclusive"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "riskabacus/demo.py",
+      "responsibility": "Run qualified-count examples, including exact rare and deterministic events.",
+      "entries": [
+        "run"
+      ]
+    },
+    {
+      "id": "distribution",
+      "path": "riskabacus/distribution.py",
+      "responsibility": "Read exact probabilities over the finite count support.",
+      "entries": [
+        "mass",
+        "masses"
+      ]
+    },
+    {
+      "id": "event",
+      "path": "riskabacus/event.py",
+      "responsibility": "Bind one independent Bernoulli factor to a stable event identity.",
+      "entries": [
+        "Event"
+      ]
+    },
+    {
+      "id": "exclude",
+      "path": "riskabacus/exclude.py",
+      "responsibility": "Recombine only the sibling factors of a withheld event.",
+      "entries": [
+        "without"
+      ]
+    },
+    {
+      "id": "factors",
+      "path": "riskabacus/factors.py",
+      "responsibility": "Map one event to its two possible count masses.",
+      "entries": [
+        "bernoulli"
+      ]
+    },
+    {
+      "id": "fold",
+      "path": "riskabacus/fold.py",
+      "responsibility": "Compile the distribution by one-factor updates for constrained callers.",
+      "entries": [
+        "sequential"
+      ]
+    },
+    {
+      "id": "influence",
+      "path": "riskabacus/influence.py",
+      "responsibility": "Derive exact first-order tail sensitivity from the withheld event law.",
+      "entries": [
+        "slope"
+      ]
+    },
+    {
+      "id": "intervention",
+      "path": "riskabacus/intervention.py",
+      "responsibility": "Project the exact single-event change without rebuilding the catalog.",
+      "entries": [
+        "projected"
+      ]
+    },
+    {
+      "id": "moments",
+      "path": "riskabacus/moments.py",
+      "responsibility": "Calculate exact count expectation and variance independently of enumeration.",
+      "entries": [
+        "summary"
+      ]
+    },
+    {
+      "id": "ordering",
+      "path": "riskabacus/ordering.py",
+      "responsibility": "Rank the exact benefit of forcing each named event absent.",
+      "entries": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "polynomial",
+      "path": "riskabacus/polynomial.py",
+      "responsibility": "Compose exact count distributions by convolution.",
+      "entries": [
+        "multiply"
+      ]
+    },
+    {
+      "id": "probability",
+      "path": "riskabacus/probability.py",
+      "responsibility": "Convert exact probability inputs and reject implicit floating rounding.",
+      "entries": [
+        "exact"
+      ]
+    },
+    {
+      "id": "quantile",
+      "path": "riskabacus/quantile.py",
+      "responsibility": "Find the smallest nonnegative capacity satisfying a tail limit.",
+      "entries": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "reference",
+      "path": "riskabacus/reference.py",
+      "responsibility": "Enumerate outcomes without using the convolution tree.",
+      "entries": [
+        "enumerate_law"
+      ]
+    },
+    {
+      "id": "replace",
+      "path": "riskabacus/replace.py",
+      "responsibility": "Recompute a path in the immutable convolution tree.",
+      "entries": [
+        "leaf"
+      ]
+    },
+    {
+      "id": "revisions",
+      "path": "riskabacus/revisions.py",
+      "responsibility": "Apply probability replacements after validating the entire revision.",
+      "entries": [
+        "revise"
+      ]
+    },
+    {
+      "id": "risk",
+      "path": "riskabacus/risk.py",
+      "responsibility": "Produce a paired exceedance and severity reading.",
+      "entries": [
+        "Risk",
+        "measure"
+      ]
+    },
+    {
+      "id": "scenario",
+      "path": "riskabacus/scenario.py",
+      "responsibility": "Evaluate explicit potential revisions against a fixed capacity.",
+      "entries": [
+        "select"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "path": "riskabacus/snapshot.py",
+      "responsibility": "Expose a canonical immutable name index and distribution root.",
+      "entries": [
+        "Snapshot",
+        "compile"
+      ]
+    },
+    {
+      "id": "stoploss",
+      "path": "riskabacus/stoploss.py",
+      "responsibility": "Compute expected excess counts above a nonnegative quota.",
+      "entries": [
+        "excess"
+      ]
+    },
+    {
+      "id": "support",
+      "path": "riskabacus/support.py",
+      "responsibility": "Report the smallest and largest count with positive probability.",
+      "entries": [
+        "endpoints"
+      ]
+    },
+    {
+      "id": "tails",
+      "path": "riskabacus/tails.py",
+      "responsibility": "Compute exceedance probabilities directly from their support.",
+      "entries": [
+        "exceed"
+      ]
+    },
+    {
+      "id": "tree",
+      "path": "riskabacus/tree.py",
+      "responsibility": "Build an immutable convolution tree over canonical event positions.",
+      "entries": [
+        "Node",
+        "join",
+        "build"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "law",
+      "name": "精确风险计数",
+      "entry": "riskabacus.snapshot:compile",
+      "success": "有理数质量从零到事件数逐项精确并与顺序对照一致",
+      "failure": "概率和身份非法则拒绝编译",
+      "verification": "python3 -m riskabacus.demo law",
+      "module_ids": [
+        "catalog",
+        "polynomial",
+        "tree",
+        "distribution",
+        "reference"
+      ],
+      "steps": [
+        "Normalize event order and reject duplicate identities.",
+        "Compose exact count distributions by convolution.",
+        "Build an immutable convolution tree over canonical event positions.",
+        "Read exact probabilities over the finite count support.",
+        "Enumerate outcomes without using the convolution tree."
+      ]
+    },
+    {
+      "id": "tail",
+      "name": "容量风险及期望超额",
+      "entry": "riskabacus.allocation:minimum",
+      "success": "找到第一个满足尾概率约束的整数容量",
+      "failure": "罕见概率不得被舍入为零",
+      "verification": "python3 -m riskabacus.demo tail",
+      "module_ids": [
+        "tails",
+        "cumulative",
+        "quantile",
+        "stoploss",
+        "risk"
+      ],
+      "steps": [
+        "Compute exceedance probabilities directly from their support.",
+        "Compute inclusive cumulative mass without a floating complement.",
+        "Find the smallest nonnegative capacity satisfying a tail limit.",
+        "Compute expected excess counts above a nonnegative quota.",
+        "Produce a paired exceedance and severity reading."
+      ]
+    },
+    {
+      "id": "attribution",
+      "name": "事件边际和条件归因",
+      "entry": "riskabacus.attribution:given_exceedance",
+      "success": "从移除事件的分布得到尾部影响及给定尾部的事件概率",
+      "failure": "零质量条件无可定义后验",
+      "verification": "python3 -m riskabacus.demo attribution",
+      "module_ids": [
+        "exclude",
+        "influence",
+        "condition",
+        "attribution",
+        "ordering"
+      ],
+      "steps": [
+        "Recombine only the sibling factors of a withheld event.",
+        "Derive exact first-order tail sensitivity from the withheld event law.",
+        "Condition the count law on observed named events and shift successes.",
+        "Compute an event's conditional occurrence probability on exceedance.",
+        "Rank the exact benefit of forcing each named event absent."
+      ]
+    },
+    {
+      "id": "updates",
+      "name": "持久分布修订",
+      "entry": "riskabacus.revisions:revise",
+      "success": "局部概率更新并复用未受影响子树",
+      "failure": "原快照不得随修订改变",
+      "verification": "python3 -m riskabacus.demo updates",
+      "module_ids": [
+        "replace",
+        "revisions",
+        "compare",
+        "tree",
+        "snapshot"
+      ],
+      "steps": [
+        "Recompute a path in the immutable convolution tree.",
+        "Apply probability replacements after validating the entire revision.",
+        "Quantify law changes and largest inclusive-CDF displacement.",
+        "Build an immutable convolution tree over canonical event positions.",
+        "Expose a canonical immutable name index and distribution root."
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "基于尾部风险比较干预",
+      "entry": "riskabacus.scenario:select",
+      "success": "先比较超额概率再比较预期超额",
+      "failure": "无候选无法作出决策",
+      "verification": "python3 -m riskabacus.demo policy",
+      "module_ids": [
+        "allocation",
+        "intervention",
+        "stoploss",
+        "risk",
+        "scenario"
+      ],
+      "steps": [
+        "Choose and verify the least capacity at a given risk target.",
+        "Project the exact single-event change without rebuilding the catalog.",
+        "Compute expected excess counts above a nonnegative quota.",
+        "Produce a paired exceedance and severity reading.",
+        "Evaluate explicit potential revisions against a fixed capacity."
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "分布交叉验证",
+      "entry": "riskabacus.audit:verify",
+      "success": "小规模枚举与卷积、矩及累计概率一致",
+      "failure": "任何非零 CDF 残差需要被暴露",
+      "verification": "python3 -m riskabacus.demo audit",
+      "module_ids": [
+        "reference",
+        "audit",
+        "moments",
+        "calibration",
+        "aggregate"
+      ],
+      "steps": [
+        "Enumerate outcomes without using the convolution tree.",
+        "Validate count support, normalization, moments and optionally the full reference law.",
+        "Calculate exact count expectation and variance independently of enumeration.",
+        "Compare a vector of supplied count masses to a canonical nominal risk law.",
+        "Combine independent catalogs, guarding against double-identified events."
+      ]
+    },
+    {
+      "id": "merge",
+      "name": "合并独立群组",
+      "entry": "riskabacus.aggregate:merge",
+      "success": "分组编译不改变统一计数质量",
+      "failure": "重复事件 ID 不得重复计数",
+      "verification": "python3 -m riskabacus.demo merge",
+      "module_ids": [
+        "aggregate",
+        "catalog",
+        "tree",
+        "distribution"
+      ],
+      "steps": [
+        "Combine independent catalogs, guarding against double-identified events.",
+        "Normalize event order and reject duplicate identities.",
+        "Build an immutable convolution tree over canonical event positions.",
+        "Read exact probabilities over the finite count support."
+      ]
+    },
+    {
+      "id": "condition",
+      "name": "核算已知结果",
+      "entry": "riskabacus.condition:observed",
+      "success": "条件律与观测事件概率一同交付",
+      "failure": "不可能的已知结果显式拒绝",
+      "verification": "python3 -m riskabacus.demo condition",
+      "module_ids": [
+        "condition",
+        "distribution",
+        "event",
+        "factors"
+      ],
+      "steps": [
+        "Condition the count law on observed named events and shift successes.",
+        "Read exact probabilities over the finite count support.",
+        "Bind one independent Bernoulli factor to a stable event identity.",
+        "Map one event to its two possible count masses."
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "name": "有限改动与精确边际",
+      "entry": "riskabacus.influence:slope",
+      "success": "在固定容量下有限的概率移动与边际一致",
+      "failure": "原事件预测保持不变",
+      "verification": "python3 -m riskabacus.demo sensitivity",
+      "module_ids": [
+        "influence",
+        "exclude",
+        "revisions",
+        "tails"
+      ],
+      "steps": [
+        "Derive exact first-order tail sensitivity from the withheld event law.",
+        "Recombine only the sibling factors of a withheld event.",
+        "Apply probability replacements after validating the entire revision.",
+        "Compute exceedance probabilities directly from their support."
+      ]
+    },
+    {
+      "id": "moments",
+      "name": "均值方差的独立恒等式",
+      "entry": "riskabacus.moments:summary",
+      "success": "从事件参数与计数质量分别得到精确的矩",
+      "failure": "均值方差偏差暴露事件重复或卷积错误",
+      "verification": "python3 -m riskabacus.demo moments",
+      "module_ids": [
+        "moments",
+        "snapshot",
+        "distribution",
+        "event"
+      ],
+      "steps": [
+        "Calculate exact count expectation and variance independently of enumeration.",
+        "Expose a canonical immutable name index and distribution root.",
+        "Read exact probabilities over the finite count support.",
+        "Bind one independent Bernoulli factor to a stable event identity."
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "精确风险计数",
+      "容量风险及期望超额",
+      "事件边际和条件归因",
+      "持久分布修订",
+      "基于尾部风险比较干预",
+      "分布交叉验证",
+      "合并独立群组",
+      "核算已知结果",
+      "有限改动与精确边际",
+      "均值方差的独立恒等式"
+    ]
+  }
+}
