@@ -4,6 +4,7 @@ from .allocation import minimum
 from .event import Event
 from .revisions import revise
 from .risk import measure
+from .scenario import score_options
 from .snapshot import compile
 
-__all__ = ["Event", "compile", "measure", "minimum", "revise"]
+__all__ = ["Event", "compile", "measure", "minimum", "revise", "score_options"]

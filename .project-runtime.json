@@ -47,6 +47,14 @@
     {
       "workflow_id": "moments",
       "command": "python3 -m riskabacus.demo moments"
+    },
+    {
+      "workflow_id": "joint_revision",
+      "command": "python3 -m riskabacus.demo joint_revision"
+    },
+    {
+      "workflow_id": "scenario_reuse",
+      "command": "python3 -m riskabacus.demo scenario_reuse"
     }
   ]
 }

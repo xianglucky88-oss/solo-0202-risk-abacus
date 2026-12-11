@@ -43,3 +43,28 @@ assert measure(strict, 1).exceedance == 0
 | `python3 -m riskabacus.demo moments` | 从事件参数与计数质量分别得到精确的矩 |
 
 每个命令以固定输入执行实际入口并检查结果，成功打印 `PASS`。目前以运行样例和算法参考器验证，完整测试套件延后建设。
+
+## 联合修订与条件情景评估
+
+`revise` 先校验整批修改，再合并受影响的树路径。共用祖先在一次修订中只卷积一次，原快照可继续查询。`score_options` 在同一快照、容量和观测条件下比较多组修订。评估复用各候选共享的子树摘要，仅保留阈值需要的低阶质量系数，结合精确均值计算预期溢出。观测概率为零的方案单列。缓存条目上限可配置，工作量回执会给出计算、复用和卷积次数。
+
+```python
+from fractions import Fraction
+from riskabacus import Event, compile, score_options
+
+base = compile((Event('observed', '1/2'), Event('load', '1/3')))
+result = score_options(
+    base, 1, {'keep': {}, 'incompatible': {'observed': 0}},
+    outcomes={'observed': True},
+)
+assert result.ranked[0].risk.exceedance == Fraction(1, 3)
+assert result.ranked[0].evidence == Fraction(1, 2)
+assert result.impossible[0].name == 'incompatible'
+```
+
+情景按条件超额概率、条件预期溢出、名称排序，观测概率随各情景交付。缓存限于一次批次评估，下一次调用按传入快照、观测和容量重新建立。`cache_entries=0` 可关闭复用并对照结果。
+
+| 命令 | 预期行为 |
+| --- | --- |
+| `python3 -m riskabacus.demo joint_revision` | 同批修改两片叶子，保留旧根并检查非法批次 |
+| `python3 -m riskabacus.demo scenario_reuse` | 在固定观测下分离零概率情景，核对缓存开关的精确结果和工作量 |

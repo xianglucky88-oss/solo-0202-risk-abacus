@@ -20,7 +20,7 @@ from .moments import summary
 from .ordering import ranking
 from .revisions import revise
 from .risk import measure
-from .scenario import select
+from .scenario import score_options, select
 from .snapshot import compile
 from .support import endpoints
 from .tails import exceed
@@ -90,6 +90,34 @@ def run(flow):
         altered = measure(revise(state, {"board": F(2, 3)}), 1).exceedance
         assert altered - original == F(1, 3) * slope(state, "board", 1)
         assert masses(state) == sequential(events)
+    elif flow == "joint_revision":
+        updated = revise(state, {"board": "1/4", "clock": "3/4"})
+        assert updated.root.right is state.root.right
+        assert masses(updated) == sequential(updated.events)
+        try:
+            revise(state, {"board": "1/4", "clock": 2})
+        except ValueError:
+            assert masses(state) == sequential(events)
+        else:
+            raise AssertionError("invalid batch was accepted")
+    elif flow == "scenario_reuse":
+        options = {
+            "base": {},
+            "joint-a": {"board": "1/4", "heater": "1/4"},
+            "joint-b": {"board": "1/4", "heater": "3/4"},
+            "contradiction": {"spare": 1},
+        }
+        outcomes = {"clock": True, "spare": False}
+        report = score_options(state, 1, options, outcomes=outcomes)
+        direct = score_options(state, 1, options, outcomes=outcomes, cache_entries=0)
+        assert report.ranked == direct.ranked and report.impossible == direct.impossible
+        assert report.work.sublaws_computed < direct.work.sublaws_computed
+        assert report.impossible[0].name == "contradiction"
+        assert report.ranked[0].name == "joint-a"
+        assert report.ranked[0].risk.exceedance == F(7, 16)
+        assert report.ranked[0].risk.expected_excess == F(1, 2)
+        print(f"{flow} PASS ({report.work.sublaws_computed}/{direct.work.sublaws_computed} sublaws)")
+        return
     elif flow == "moments":
         mean, variance = summary(events)
         assert mean == F(11, 6) and variance == F(17, 36)

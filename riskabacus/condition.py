@@ -1,23 +1,33 @@
-"""Condition the count law on observed named events and shift successes."""
+"""Condition the count law by removing observed factors from the version tree."""
 
 from fractions import Fraction
 
-from .factors import bernoulli
+from .observations import bind
+from .patches import divide
 from .polynomial import UNIT, multiply
 
 
+def _unobserved(node, positions):
+    if not positions:
+        return node.masses
+    if node.left is None:
+        return UNIT
+    left, right = divide(positions, node.left.stop)
+    one, two = _unobserved(node.left, left), _unobserved(node.right, right)
+    if one == UNIT:
+        return two
+    if two == UNIT:
+        return one
+    return multiply(one, two)
+
+
 def observed(snapshot, outcomes):
-    positions = {snapshot.position(name): flag for name, flag in outcomes.items()}
-    if any(type(v) is not bool for v in positions.values()):
-        raise TypeError("outcomes must be booleans")
-    known, shift, masses = Fraction(1), 0, UNIT
-    for i, event in enumerate(snapshot.events):
-        if i in positions:
-            outcome = positions[i]
-            known *= bernoulli(event.probability)[int(outcome)]
-            shift += int(outcome)
-        else:
-            masses = multiply(masses, bernoulli(event.probability))
+    positions = bind(snapshot, outcomes)
+    known = Fraction(1)
+    shift = sum(flag for _, flag in positions)
+    for index, flag in positions:
+        p = snapshot.events[index].probability
+        known *= p if flag else 1 - p
     if not known:
         raise ValueError("conditioning event has zero probability")
-    return (Fraction(),) * shift + masses, known
+    return (Fraction(),) * shift + _unobserved(snapshot.root, positions), known

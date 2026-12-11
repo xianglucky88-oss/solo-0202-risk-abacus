@@ -1,18 +1,16 @@
 """Apply probability replacements after validating the entire revision."""
 
-from .event import Event
-from .replace import leaf
+from .patches import changes_for
+from .replace import many
 from .snapshot import Snapshot
 
 
 def revise(snapshot, changes):
-    modifications = sorted(
-        (snapshot.position(name), Event(name, value)) for name, value in changes.items()
-    )
+    modifications = changes_for(snapshot, changes)
+    if not modifications:
+        return snapshot
     rows = list(snapshot.events)
-    root = snapshot.root
     for index, event in modifications:
-        if rows[index] != event:
-            root = leaf(root, index, event.probability)
-            rows[index] = event
-    return Snapshot(tuple(rows), snapshot.names, root)
+        rows[index] = event
+    probabilities = tuple((index, event.probability) for index, event in modifications)
+    return Snapshot(tuple(rows), snapshot.names, many(snapshot.root, probabilities))

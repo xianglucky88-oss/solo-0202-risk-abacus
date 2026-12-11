@@ -11,7 +11,8 @@
         "compile",
         "measure",
         "minimum",
-        "revise"
+        "revise",
+        "score_options"
       ]
     },
     {
@@ -160,6 +161,14 @@
       ]
     },
     {
+      "id": "observations",
+      "path": "riskabacus/observations.py",
+      "responsibility": "Bind named observations to the canonical event positions.",
+      "entries": [
+        "bind"
+      ]
+    },
+    {
       "id": "ordering",
       "path": "riskabacus/ordering.py",
       "responsibility": "Rank the exact benefit of forcing each named event absent.",
@@ -168,11 +177,30 @@
       ]
     },
     {
+      "id": "patches",
+      "path": "riskabacus/patches.py",
+      "responsibility": "Normalize edits to a canonical sparse order over event positions.",
+      "entries": [
+        "changes_for",
+        "divide"
+      ]
+    },
+    {
       "id": "polynomial",
       "path": "riskabacus/polynomial.py",
       "responsibility": "Compose exact count distributions by convolution.",
       "entries": [
         "multiply"
+      ]
+    },
+    {
+      "id": "prefixlaw",
+      "path": "riskabacus/prefixlaw.py",
+      "responsibility": "Retain only coefficients needed for the threshold and recover exact severity.",
+      "entries": [
+        "Summary",
+        "convolve",
+        "at_capacity"
       ]
     },
     {
@@ -202,9 +230,10 @@
     {
       "id": "replace",
       "path": "riskabacus/replace.py",
-      "responsibility": "Recompute a path in the immutable convolution tree.",
+      "responsibility": "Copy the union of affected paths and join each changed ancestor once.",
       "entries": [
-        "leaf"
+        "leaf",
+        "many"
       ]
     },
     {
@@ -227,9 +256,21 @@
     {
       "id": "scenario",
       "path": "riskabacus/scenario.py",
-      "responsibility": "Evaluate explicit potential revisions against a fixed capacity.",
+      "responsibility": "Rank scenario risks using shared conditional sublaws and exact tail metrics.",
       "entries": [
-        "select"
+        "select",
+        "Scenario",
+        "Evaluation",
+        "score_options"
+      ]
+    },
+    {
+      "id": "scenario_cache",
+      "path": "riskabacus/scenario_cache.py",
+      "responsibility": "Share bounded conditional sublaws across overlays on one immutable snapshot.",
+      "entries": [
+        "Work",
+        "ScenarioCache"
       ]
     },
     {
@@ -272,7 +313,8 @@
       "entries": [
         "Node",
         "join",
-        "build"
+        "build",
+        "factor"
       ]
     }
   ],
@@ -488,6 +530,50 @@
         "Read exact probabilities over the finite count support.",
         "Bind one independent Bernoulli factor to a stable event identity."
       ]
+    },
+    {
+      "id": "joint_revision",
+      "name": "验证联合路径复制",
+      "entry": "riskabacus.revisions:revise",
+      "success": "批量修订复用未变子树并保持精确计数律",
+      "failure": "无效编辑时旧版本可继续验证",
+      "verification": "python3 -m riskabacus.demo joint_revision",
+      "module_ids": [
+        "patches",
+        "revisions",
+        "replace",
+        "tree",
+        "snapshot"
+      ],
+      "steps": [
+        "Normalize edits to a canonical sparse order over event positions.",
+        "Apply probability replacements after validating the entire revision.",
+        "Copy the union of affected paths and join each changed ancestor once.",
+        "Build an immutable convolution tree over canonical event positions.",
+        "Expose a canonical immutable name index and distribution root."
+      ]
+    },
+    {
+      "id": "scenario_reuse",
+      "name": "验证条件情景子树复用",
+      "entry": "riskabacus.scenario:score_options",
+      "success": "共享阈值摘要并稳定排序，观测冲突单列",
+      "failure": "缓存开关不改变精确结果",
+      "verification": "python3 -m riskabacus.demo scenario_reuse",
+      "module_ids": [
+        "observations",
+        "scenario",
+        "scenario_cache",
+        "prefixlaw",
+        "tree"
+      ],
+      "steps": [
+        "Bind named observations to the canonical event positions.",
+        "Rank scenario risks using shared conditional sublaws and exact tail metrics.",
+        "Share bounded conditional sublaws across overlays on one immutable snapshot.",
+        "Retain only coefficients needed for the threshold and recover exact severity.",
+        "Build an immutable convolution tree over canonical event positions."
+      ]
     }
   ],
   "complexity": {
@@ -501,7 +587,9 @@
       "合并独立群组",
       "核算已知结果",
       "有限改动与精确边际",
-      "均值方差的独立恒等式"
+      "均值方差的独立恒等式",
+      "批量稀疏编辑共享回算路径",
+      "带观测证据和期望溢出的截断子树摘要缓存"
     ]
   }
 }
