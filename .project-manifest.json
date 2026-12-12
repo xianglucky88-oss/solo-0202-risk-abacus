@@ -316,6 +316,24 @@
         "build",
         "factor"
       ]
+    },
+    {
+      "id": "tiering",
+      "path": "riskabacus/tiering.py",
+      "responsibility": "Calibrate shared risk-tier weights from inclusive claim-band receipts and audit the resulting readings.",
+      "entries": [
+        "Accident",
+        "Tier",
+        "Window",
+        "claim_law",
+        "count_law",
+        "band_mass",
+        "posterior",
+        "tail_probability",
+        "calibrate",
+        "compare_reports",
+        "independent_audit"
+      ]
     }
   ],
   "workflows": [
@@ -573,6 +591,27 @@
         "Share bounded conditional sublaws across overlays on one immutable snapshot.",
         "Retain only coefficients needed for the threshold and recover exact severity.",
         "Build an immutable convolution tree over canonical event positions."
+      ]
+    },
+    {
+      "id": "calibration",
+      "name": "档回执权重校准",
+      "entry": "riskabacus.tiering:calibrate",
+      "success": "由齐全训练窗的区间回执拟合共用风险档权重并给出留验尾部概率",
+      "failure": "齐全窗在任一档下都不可能时整批拒校准，缺少任一端点只单列，无齐全训练窗不发布新权重",
+      "verification": "python3 -m riskabacus.demo calibration",
+      "module_ids": [
+        "tiering",
+        "probability",
+        "reference",
+        "calibration"
+      ],
+      "steps": [
+        "按普通整数单位合并档内独立事故的赔付额得到稀疏赔付律",
+        "用区间两端都计入的档回执作为每个齐全窗的证据",
+        "以全批共用的风险档权重做极大似然拟合并由精确似然复核不下降",
+        "在同一训练批的两种整窗分配下核对权重、训练证据和留验概率",
+        "按版本实际权重独立枚举核对旧版档概率、前后似然与尾部概率"
       ]
     }
   ],

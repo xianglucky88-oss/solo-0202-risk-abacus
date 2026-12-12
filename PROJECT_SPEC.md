@@ -59,6 +59,7 @@
 | `riskabacus/stoploss.py` | Compute expected excess counts above a nonnegative quota. | `excess` |
 | `riskabacus/support.py` | Report the smallest and largest count with positive probability. | `endpoints` |
 | `riskabacus/tails.py` | Compute exceedance probabilities directly from their support. | `exceed` |
+| `riskabacus/tiering.py` | Calibrate shared risk-tier weights from inclusive claim-band receipts. | `calibrate`, `compare_reports`, `independent_audit` |
 | `riskabacus/tree.py` | Build an immutable convolution tree over canonical event positions. | `Node`, `join`, `build` |
 
 ## 验证边界
@@ -69,3 +70,4 @@
 
 - `joint_revision` 验证联合路径复制。批量修订复用未变子树并保持精确计数律。无效编辑时旧版本可继续验证。
 - `scenario_reuse` 验证条件情景子树复用。共享阈值摘要并稳定排序，观测冲突单列。缓存开关不改变精确结果。
+- `calibration` 验证档回执权重校准。每个结算窗属于一个未报风险档，档内事故独立赔付；以两端都计入的赔付区间为证据，对全批共用权重做极大似然拟合。齐全窗分为训练与留验，留验窗只在该版实际权重下报告达到阈值金额的概率。缺端点窗单列，齐全却在所有档下都不可能的窗使整批不可校准，无齐全训练窗时不发布新权重。两种整窗分配下权重、旧版档概率、训练证据与留验概率一致。

@@ -55,6 +55,10 @@
     {
       "workflow_id": "scenario_reuse",
       "command": "python3 -m riskabacus.demo scenario_reuse"
+    },
+    {
+      "workflow_id": "calibration",
+      "command": "python3 -m riskabacus.demo calibration"
     }
   ]
 }
