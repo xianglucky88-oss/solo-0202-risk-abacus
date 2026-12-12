@@ -1,60 +1,64 @@
 {
-  "project_shape": "library",
-  "language": "Python",
-  "runtime": "Python 3.11.2",
-  "source_extensions": [
-    ".py"
-  ],
-  "testing": "deferred",
-  "build_command": "python3 -m compileall -q riskabacus",
-  "workflow_checks": [
-    {
-      "workflow_id": "law",
-      "command": "python3 -m riskabacus.demo law"
-    },
-    {
-      "workflow_id": "tail",
-      "command": "python3 -m riskabacus.demo tail"
-    },
-    {
-      "workflow_id": "attribution",
-      "command": "python3 -m riskabacus.demo attribution"
-    },
-    {
-      "workflow_id": "updates",
-      "command": "python3 -m riskabacus.demo updates"
-    },
-    {
-      "workflow_id": "policy",
-      "command": "python3 -m riskabacus.demo policy"
-    },
-    {
-      "workflow_id": "audit",
-      "command": "python3 -m riskabacus.demo audit"
-    },
-    {
-      "workflow_id": "merge",
-      "command": "python3 -m riskabacus.demo merge"
-    },
-    {
-      "workflow_id": "condition",
-      "command": "python3 -m riskabacus.demo condition"
-    },
-    {
-      "workflow_id": "sensitivity",
-      "command": "python3 -m riskabacus.demo sensitivity"
-    },
-    {
-      "workflow_id": "moments",
-      "command": "python3 -m riskabacus.demo moments"
-    },
-    {
-      "workflow_id": "joint_revision",
-      "command": "python3 -m riskabacus.demo joint_revision"
-    },
-    {
-      "workflow_id": "scenario_reuse",
-      "command": "python3 -m riskabacus.demo scenario_reuse"
-    }
-  ]
+ "project_shape": "library",
+ "language": "Python",
+ "runtime": "Python 3.11.2",
+ "source_extensions": [
+  ".py"
+ ],
+ "testing": "deferred",
+ "build_command": "python3 -m compileall -q riskabacus",
+ "workflow_checks": [
+  {
+   "workflow_id": "law",
+   "command": "python3 -m riskabacus.demo law"
+  },
+  {
+   "workflow_id": "tail",
+   "command": "python3 -m riskabacus.demo tail"
+  },
+  {
+   "workflow_id": "attribution",
+   "command": "python3 -m riskabacus.demo attribution"
+  },
+  {
+   "workflow_id": "updates",
+   "command": "python3 -m riskabacus.demo updates"
+  },
+  {
+   "workflow_id": "policy",
+   "command": "python3 -m riskabacus.demo policy"
+  },
+  {
+   "workflow_id": "audit",
+   "command": "python3 -m riskabacus.demo audit"
+  },
+  {
+   "workflow_id": "merge",
+   "command": "python3 -m riskabacus.demo merge"
+  },
+  {
+   "workflow_id": "condition",
+   "command": "python3 -m riskabacus.demo condition"
+  },
+  {
+   "workflow_id": "sensitivity",
+   "command": "python3 -m riskabacus.demo sensitivity"
+  },
+  {
+   "workflow_id": "moments",
+   "command": "python3 -m riskabacus.demo moments"
+  },
+  {
+   "workflow_id": "joint_revision",
+   "command": "python3 -m riskabacus.demo joint_revision"
+  },
+  {
+   "workflow_id": "scenario_reuse",
+   "command": "python3 -m riskabacus.demo scenario_reuse"
+  },
+  {
+   "workflow_id": "stockout",
+   "command": "python3 -m riskabacus.demo stockout"
+  }
+ ]
 }

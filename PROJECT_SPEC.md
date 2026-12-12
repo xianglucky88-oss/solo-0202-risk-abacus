@@ -56,6 +56,7 @@
 | `riskabacus/risk.py` | Produce a paired exceedance and severity reading. | `Risk`, `measure` |
 | `riskabacus/scenario.py` | Evaluate explicit potential revisions against a fixed capacity. | `select` |
 | `riskabacus/snapshot.py` | Expose a canonical immutable name index and distribution root. | `Snapshot`, `compile` |
+| `riskabacus/stockout.py` | Score ordered spare-parts depletion/censorship, per-category log-odds gradients and holdout survival. | `Window`, `Arrival`, `Withdrawal`, `Engine`, `train_batch`, `holdout_survival` |
 | `riskabacus/stoploss.py` | Compute expected excess counts above a nonnegative quota. | `excess` |
 | `riskabacus/support.py` | Report the smallest and largest count with positive probability. | `endpoints` |
 | `riskabacus/tails.py` | Compute exceedance probabilities directly from their support. | `exceed` |
@@ -69,3 +70,4 @@
 
 - `joint_revision` 验证联合路径复制。批量修订复用未变子树并保持精确计数律。无效编辑时旧版本可继续验证。
 - `scenario_reuse` 验证条件情景子树复用。共享阈值摘要并稳定排序，观测冲突单列。缓存开关不改变精确结果。
+- `stockout` 验证备件窗的首穿与删失训练、共享对数赔率偏移梯度和留验存活。同班先后可改变首穿班次；固定概率事件（0/1）不参数化；零支持观测给出真零和无穷批损失且无梯度；缺件窗单列；无齐全窗时无有效批次。两种整窗分配用同版完整输入核对。小批每窗至多八个随机到货，直接枚举联合伯努利律并在对数空间稳定求值。

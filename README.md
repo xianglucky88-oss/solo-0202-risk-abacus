@@ -68,3 +68,25 @@ assert result.impossible[0].name == 'incompatible'
 | --- | --- |
 | `python3 -m riskabacus.demo joint_revision` | 同批修改两片叶子，保留旧根并检查非法批次 |
 | `python3 -m riskabacus.demo scenario_reuse` | 在固定观测下分离零概率情景，核对缓存开关的精确结果和工作量 |
+| `python3 -m riskabacus.demo stockout` | 首穿/删失损失与各类偏移梯度、零支持与缺件单列、留验存活及两种整窗分配 |
+
+## 备件耗尽训练与留验
+
+备件窗有正的初始库存，动作按班（`shift`）和班内实际先后（`order`）登记。`Withdrawal` 是确定扣用；`Arrival` 是独立到货事件，带基准成功概率、成功件数和类别。同类事件共用同一版次的对数赔率偏移；基准概率为 0 或 1 的事件维持原概率，不参与求导。库存一次降到零或以下即耗尽，记录该班，后续补回不改写；到末班仍为正是有效删失观测。小批每窗最多八个随机到货，引擎直接枚举至多 256 个伯努利配置并在对数空间求值。
+
+```python
+from fractions import Fraction
+from riskabacus import Arrival, Withdrawal, Window, Exhausted, CENSORED, Engine
+
+window = Window(
+    "line-a", 2,
+    (Arrival("r", 0, 0, 2, "metal", Fraction(1, 2)),
+     Withdrawal(0, 1, 2)),
+    Exhausted(0),
+)
+engine = Engine([window])
+batch = engine.train({"metal": 0.0})          # 总 NLL 与各类偏移梯度
+holdout = engine.holdout({"metal": 0.0}, 0)  # 开窗到指定班末未耗尽概率
+```
+
+零支持的齐全窗（任何配置都不可能出现该观测）返回真零概率，使批损失为无穷且无梯度，窗身份列入 `zero_support`；输入未交齐的窗以 `complete=False` 构造，不参与训练或留验并列入 `incomplete`；没有任何齐全训练窗时 `valid=False` 且无有效批次。`Engine.allocate` 用同版参数同时报告两种整窗分配下的训练与留验结果，完整窗口明细保留在各端返回对象中。

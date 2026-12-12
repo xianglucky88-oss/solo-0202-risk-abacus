@@ -1,6 +1,8 @@
 """Run qualified-count examples, including exact rare and deterministic events."""
 
+import math
 import sys
+import time
 from fractions import Fraction as F
 
 from .aggregate import merge
@@ -22,6 +24,15 @@ from .revisions import revise
 from .risk import measure
 from .scenario import score_options, select
 from .snapshot import compile
+from .stockout import (
+    CENSORED,
+    Arrival,
+    Censored,
+    Engine,
+    Exhausted,
+    Window,
+    Withdrawal,
+)
 from .support import endpoints
 from .tails import exceed
 
@@ -124,9 +135,111 @@ def run(flow):
         law = masses(state)
         assert sum(i * mass for i, mass in enumerate(law)) == mean
         assert sum((i - mean) ** 2 * mass for i, mass in enumerate(law)) == variance
+    elif flow == "stockout":
+        _run_stockout()
+        return
     else:
         raise ValueError(flow)
     print(f"{flow} PASS")
+
+
+def _run_stockout():
+    # Window 1: guaranteed arrival before the withdrawal keeps stock positive;
+    # the impossible arrival never adds pieces regardless of its offset.
+    ordered = Window(
+        "ordered",
+        3,
+        (
+            Arrival("sure", 0, 0, 5, "fast", 1),
+            Withdrawal(0, 1, 6),
+            Arrival("never", 0, 2, 9, "slow", 0),
+        ),
+        CENSORED,
+    )
+    # Window 2: one fair arrival decides whether shift 0 exhausts.
+    contested = Window(
+        "contested",
+        2,
+        (
+            Arrival("r", 0, 0, 2, "metal", F(1, 2)),
+            Withdrawal(0, 1, 2),
+        ),
+        Exhausted(0),
+    )
+    # Window 3: valid censorship across two shifts with a fixed arrival.
+    censored = Window(
+        "censored",
+        4,
+        (
+            Arrival("fixed", 0, 0, 1, "metal", 1),
+            Withdrawal(0, 1, 3),
+            Withdrawal(1, 0, 1),
+        ),
+        CENSORED,
+    )
+    # Window 4: the withdrawal crosses zero before any arrival can help, so
+    # censorship has zero supporting configurations.
+    unsupported = Window(
+        "unsupported",
+        1,
+        (
+            Withdrawal(0, 0, 2),
+            Arrival("late", 1, 0, 5, "metal", F(1, 2)),
+        ),
+        CENSORED,
+    )
+    # Window 5: input never delivered; listed separately, never trained on.
+    missing = Window("missing", 2, (Withdrawal(0, 0, 1),), None, complete=False)
+
+    offsets = {"metal": 0.0, "fast": 1.5, "slow": -2.0}
+    engine = Engine([ordered, contested, censored, unsupported, missing])
+
+    # The zero-support window forces an infinite batch loss with no gradient;
+    # incomplete and zero-support identities are reported separately.
+    broken = engine.train(offsets)
+    assert broken.valid and math.isinf(broken.total_nll)
+    assert broken.gradient is None
+    assert broken.zero_support == ("unsupported",)
+    assert broken.incomplete == ("missing",)
+    zero_loss = next(
+        row for row in broken.window_losses if row.window_id == "unsupported"
+    )
+    assert zero_loss.probability == 0.0 and zero_loss.structural_zero
+    assert zero_loss.support_counts == {"metal": 0}
+
+    # A complete, positively supported training batch yields the hand-checked
+    # negative log-likelihood and gradient.
+    healthy = engine.train(offsets, ("ordered", "contested", "censored"))
+    assert healthy.valid and healthy.incomplete == () and healthy.zero_support == ()
+    assert abs(healthy.total_nll - math.log(2)) <= 1e-12
+    # p(exhaustion) = p(failure) = 1/2 -> d -ln p / d offset = p(success) = 1/2.
+    assert abs(healthy.gradient["metal"] - 0.5) <= 1e-12
+
+    # Holdout: the contested window survives shift 0 only on arrival success.
+    holdout = engine.holdout(offsets, 0, ("contested", "missing"))
+    assert holdout.incomplete == ("missing",)
+    survival = holdout.survival[0]
+    assert survival.window_id == "contested"
+    assert abs(survival.survival - 0.5) <= 1e-12
+    assert survival.configurations == 2 and survival.surviving == 1
+
+    # Two whole-window allocations over the same complete inputs, same version.
+    ids = ("ordered", "contested", "censored")
+    start = time.perf_counter()
+    alloc_a = engine.allocate(offsets, ids[:2], ids[2:], 1)
+    alloc_b = engine.allocate(offsets, ids[2:], ids[:2], 1)
+    elapsed_ms = (time.perf_counter() - start) * 1000
+    assert alloc_a.training.total_nll == math.log(2)
+    assert {row.window_id for row in alloc_a.holdout.survival} == {"censored"}
+    assert {row.window_id for row in alloc_b.holdout.survival} == {
+        "ordered",
+        "contested",
+    }
+    # No complete windows at all -> no valid batch.
+    empty = engine.train(offsets, ("missing",))
+    assert not empty.valid and empty.total_nll is None and empty.gradient is None
+
+    print(f"stockout PASS ({elapsed_ms:.2f} ms for both allocations)")
 
 
 if __name__ == "__main__":
