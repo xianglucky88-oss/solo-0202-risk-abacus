@@ -69,3 +69,4 @@
 
 - `joint_revision` 验证联合路径复制。批量修订复用未变子树并保持精确计数律。无效编辑时旧版本可继续验证。
 - `scenario_reuse` 验证条件情景子树复用。共享阈值摘要并稳定排序，观测冲突单列。缓存开关不改变精确结果。
+- `paired_calibration` 交付成对当班名单的平均负对数似然与各类对数赔率偏移梯度。跨名单同设备按同窗代号消歧，共享告警在左右计数差中抵消；未齐窗口单列，零支持齐全窗口使整批损失为无穷且无梯度，无齐全窗口返回无有效批次。`by_window`、`by_side` 与集中式 `direct` 重分的窗口身份和数值必须一致。验证命令：`python3 -m riskabacus.paired_demo`、`python3 -m unittest -v tests.test_paired_calibration`、`python3 tools/acceptance_paired.py --windows 1000 --deadline-seconds 5`。

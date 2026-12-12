@@ -55,6 +55,14 @@
     {
       "workflow_id": "scenario_reuse",
       "command": "python3 -m riskabacus.demo scenario_reuse"
+    },
+    {
+      "workflow_id": "paired_calibration",
+      "command": "python3 -m riskabacus.paired_demo"
+    },
+    {
+      "workflow_id": "paired_acceptance",
+      "command": "python3 tools/acceptance_paired.py --windows 300 --deadline-seconds 5"
     }
   ]
 }

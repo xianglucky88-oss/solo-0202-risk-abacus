@@ -56,6 +56,30 @@
       ]
     },
     {
+      "id": "paired_calibration",
+      "path": "riskabacus/paired_calibration.py",
+      "responsibility": "Average NLL and class-offset gradients for paired rosters reporting left-more, right-more or tie, reconciling shared shift devices across receipts.",
+      "entries": [
+        "evaluate_batch",
+        "evaluate_windows",
+        "evaluate_receipts",
+        "score_window",
+        "assemble_windows",
+        "enumerate_window_reference",
+        "PairedBatchResult"
+      ]
+    },
+    {
+      "id": "paired",
+      "path": "riskabacus/paired.py",
+      "responsibility": "Short import path and re-exports for paired roster calibration.",
+      "entries": [
+        "evaluate_batch",
+        "evaluate_windows",
+        "evaluate_receipts"
+      ]
+    },
+    {
       "id": "catalog",
       "path": "riskabacus/catalog.py",
       "responsibility": "Normalize event order and reject duplicate identities.",
@@ -574,6 +598,26 @@
         "Retain only coefficients needed for the threshold and recover exact severity.",
         "Build an immutable convolution tree over canonical event positions."
       ]
+    },
+    {
+      "id": "paired_calibration",
+      "name": "成对当班名单告警校准",
+      "entry": "riskabacus.paired_calibration:evaluate_batch",
+      "success": "齐全窗口平均负对数似然与各类偏移解析梯度和独立枚举/有限差分一致；两种回执重分的身份与结果一致",
+      "failure": "未齐窗口单列；齐全但零支持窗口使整批损失为无穷且无梯度；无齐全窗口返回无有效批次",
+      "verification": "python3 -m riskabacus.paired_demo",
+      "module_ids": [
+        "paired_calibration",
+        "paired"
+      ],
+      "steps": [
+        "Parse paired windows or side receipts and carry window identity plus both completion markers.",
+        "Reconcile cross-roster duplicate device codes within the same shift and retain exclusive/shared sets.",
+        "Apply class log-odds offsets to non-fixed baseline probabilities while preserving 0/1 endpoints.",
+        "Compute left-more, right-more and tie probabilities with a signed difference DP.",
+        "Use the adjoint reverse pass to derive all class-offset gradients.",
+        "Classify incomplete and zero-support windows and aggregate the complete-window mean."
+      ]
     }
   ],
   "complexity": {
@@ -589,7 +633,8 @@
       "有限改动与精确边际",
       "均值方差的独立恒等式",
       "批量稀疏编辑共享回算路径",
-      "带观测证据和期望溢出的截断子树摘要缓存"
+      "带观测证据和期望溢出的截断子树摘要缓存",
+      "成对当班名单的共享设备消歧、粗粒度胜负概率差分DP与伴随梯度"
     ]
   }
 }

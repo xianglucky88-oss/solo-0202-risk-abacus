@@ -1,5 +1,13 @@
 """Compare a vector of supplied count masses to a canonical nominal risk law."""
 
+from .paired_calibration import (
+    PairedBatchResult,
+    PairedInputError,
+    evaluate_batch,
+    evaluate_receipts,
+    evaluate_windows,
+    score_window,
+)
 from .probability import exact
 
 
